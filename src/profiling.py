@@ -5,7 +5,7 @@ try:
     THOP_AVAILABLE = True
 except ImportError:
     THOP_AVAILABLE = False
-
+import copy
 
 def count_parameters(model, trainable_only=False):
     return sum(p.numel() for p in model.parameters() if (p.requires_grad or not trainable_only))
@@ -16,7 +16,7 @@ def compute_flops(model, sample_inputs):
     total_params = count_parameters(model)
     if THOP_AVAILABLE:
         try:
-            flops, _ = _thop_profile(model, inputs=tuple(sample_inputs), verbose=False)
+            flops, _ = _thop_profile(copy.deepcopy(model), inputs=tuple(sample_inputs), verbose=False)
             if flops and flops > 1000:
                 return int(flops)
         except Exception as e:
