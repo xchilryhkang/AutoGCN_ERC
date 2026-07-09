@@ -20,7 +20,7 @@ runs/
 wandb/
 
 # Dataset
-data/
+# data/
 datasets/
 
 # Logs
