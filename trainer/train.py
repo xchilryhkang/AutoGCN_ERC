@@ -50,7 +50,7 @@ def build_args():
     p.add_argument('--disable_graph', action='store_true', default=False,
                    help='disable ALL graph modules (overrides graph_order/filter_mode/base_mode)')
     p.add_argument('--num_bases', type=int, default=32,
-               help='số base K cho base_mode=overparam (bị bỏ qua khi base_mode=single, lúc đó K=1)')
+               help='num_bases in graph')
     return p.parse_args()
 
 
