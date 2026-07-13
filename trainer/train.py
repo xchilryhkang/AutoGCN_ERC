@@ -51,13 +51,14 @@ def build_args():
                    help='disable ALL graph modules (overrides graph_order/filter_mode/base_mode)')
     p.add_argument('--num_bases', type=int, default=32,
                help='num_bases in graph')
+    p.add_argument('--seed', type=int, default=42, help='random seed for reproducibility')
     return p.parse_args()
 
 
 def main():
     args = build_args()
     print(args)
-    seed_everything()
+    seed_everything(args.seed)
     cuda = torch.cuda.is_available() and not args.no_cuda
     print('Running on GPU' if cuda else 'Running on CPU')
 
