@@ -23,6 +23,7 @@ class Model(nn.Module):
         attn_dropout=0.0,
         filter_mode="dual",
         base_mode="overparam",
+        num_bases=32, 
         graph_order="incremental",
         use_audio_trans=True,
         use_visual_trans=True,
@@ -54,7 +55,7 @@ class Model(nn.Module):
         self.use_intra = graph_order in ("incremental", "reincremental", "wo_inter")
         build_inter = self.use_inter and not disable_graph
         build_intra = self.use_intra and not disable_graph
-        gcn_kwargs = dict(filter_mode=filter_mode, base_mode=base_mode)
+        gcn_kwargs = dict(filter_mode=filter_mode, base_mode=base_mode, num_bases=num_bases)
 
         def _gcn():
             return DynamicSymmetricLowHighAutoGCN(hidden_dim, hidden_dim, **gcn_kwargs)

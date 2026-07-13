@@ -49,6 +49,8 @@ def build_args():
                    help='active modalities (subset of text/audio/visual); logits are summed over active ones')
     p.add_argument('--disable_graph', action='store_true', default=False,
                    help='disable ALL graph modules (overrides graph_order/filter_mode/base_mode)')
+    p.add_argument('--num_bases', type=int, default=32,
+               help='số base K cho base_mode=overparam (bị bỏ qua khi base_mode=single, lúc đó K=1)')
     return p.parse_args()
 
 
@@ -69,7 +71,7 @@ def main():
         n_speakers=cfg["n_speakers"], dropout=args.dropout,
         use_swd=not args.disable_swd, swd_k=args.swd_k,
         use_diff_attn=not args.disable_diff_attn, attn_dropout=args.attn_dropout,
-        filter_mode=args.filter_mode, base_mode=args.base_mode, graph_order=args.graph_order,
+        filter_mode=args.filter_mode, base_mode=args.base_mode, num_bases=args.num_bases, graph_order=args.graph_order,
         use_audio_trans=not args.disable_audio_trans, use_visual_trans=not args.disable_visual_trans,
         modalities=args.modalities, disable_graph=args.disable_graph,
     )
